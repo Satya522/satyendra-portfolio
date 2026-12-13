@@ -1,0 +1,26 @@
+# Satyendra Kumar
+> Java Full-Stack Developer & AI Builder (Spring Boot, Next.js, TypeScript, PostgreSQL, Gemini/MCP). BE CS 2024, 8.55 CGPA, AWS Certified Cloud Practitioner. Based in Thane, Maharashtra, India. Open to SDE-1 roles.
+
+## Start here
+- [1-Page Brief](https://sk7312.vercel.app/#brief): experience, projects, proof status and availability in one view
+- [Portfolio](https://sk7312.vercel.app/): full interactive site
+
+## Profiles
+- [GitHub](https://github.com/Satya522)
+- [LinkedIn](https://linkedin.com/in/satyendra7312)
+- [LeetCode](https://leetcode.com/Satya522)
+- [HackerRank](https://www.hackerrank.com/profile/Satya522)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/user/satyendra7312/)
+
+## Open Source Contributions
+- [mui/mui-x#24498](https://github.com/mui/mui-x/pull/24498) (Merged): `[charts] Fix theme augmentation typings`
+- Active PRs across `excalidraw/excalidraw`, `radix-ui/primitives`, `TanStack/query`, `TanStack/table`, `shadcn-ui/ui`, and `Redocly/redocly-cli`
+
+## Flagship projects
+- [JOB-HUNTER](https://github.com/Satya522/JOB-HUNTER): Spring Boot + Next.js + PostgreSQL + Gemini job-search platform
+- [TypeForge](https://github.com/Satya522/TypeForge): Next.js + Prisma typing platform with CI
+- [CodeTrace](https://github.com/Satya522/CodeTrace): scrubbable call-stack and heap visualizer
+- [CodeOrbit](https://github.com/Satya522/codeorbit) ([Live Demo](https://codeorbit-xi.vercel.app)): Clerk-auth learning playground
+
+## Contact
+- dev.sk7312@gmail.com

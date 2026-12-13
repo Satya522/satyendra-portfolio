@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#07070B"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#0C0D14" stroke="#222432"/>
+  <!-- Top Window Bar -->
+  <rect x="24" y="24" width="1152" height="52" rx="18" fill="#11131D"/>
+  <rect x="24" y="58" width="1152" height="18" fill="#11131D"/>
+  <line x1="24" y1="76" x2="1176" y2="76" stroke="#222432"/>
+  <circle cx="56" cy="50" r="6" fill="#EF4444" fill-opacity="0.7"/>
+  <circle cx="78" cy="50" r="6" fill="#F59E0B" fill-opacity="0.7"/>
+  <circle cx="100" cy="50" r="6" fill="#10B981" fill-opacity="0.85"/>
+  <text x="136" y="55" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.5">MCP-ASSISTANT · SPRING BOOT + REACT · READ-ONLY SQL GUARD</text>
+  <rect x="980" y="37" width="170" height="26" rx="13" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="998" cy="50" r="4" fill="#10B981"/>
+  <text x="1012" y="54" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">3 MCP TOOLS ACTIVE</text>
+
+  <!-- Left Sources Sidebar -->
+  <rect x="48" y="100" width="290" height="525" rx="12" fill="#090A10" stroke="#1F2230"/>
+  <text x="72" y="136" fill="#71717A" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">CONNECTED CONTEXT</text>
+
+  <rect x="68" y="158" width="250" height="84" rx="10" fill="#11141E" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="86" y="188" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Notion Workspace</text>
+  <text x="86" y="212" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">mcp://notion/search-docs</text>
+  <text x="86" y="230" fill="#10B981" font-family="ui-monospace, monospace" font-size="11">● SCHEMA VALIDATED</text>
+
+  <rect x="68" y="258" width="250" height="84" rx="10" fill="#11141E" stroke="#252838"/>
+  <text x="86" y="288" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Google Drive</text>
+  <text x="86" y="312" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">mcp://gdrive/read-spec</text>
+  <text x="86" y="330" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11">● SCOPED READ</text>
+
+  <rect x="68" y="358" width="250" height="84" rx="10" fill="#11141E" stroke="#252838"/>
+  <text x="86" y="388" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">PostgreSQL / MySQL</text>
+  <text x="86" y="412" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">SELECT-only JDBC proxy</text>
+  <text x="86" y="430" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11">● WRITE BLOCKED</text>
+
+  <rect x="68" y="470" width="250" height="132" rx="10" fill="#0D1219" stroke="#1E293B"/>
+  <text x="86" y="500" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">SPRING BOOT GUARDRAIL</text>
+  <text x="86" y="526" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="12">allowlist: [SELECT, EXPLAIN]</text>
+  <text x="86" y="548" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="12">timeout:   3000ms</text>
+  <text x="86" y="570" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">status:    SAFE_EXECUTED</text>
+
+  <!-- Right Chat + Tool Trace Panel -->
+  <rect x="362" y="100" width="790" height="525" rx="12" fill="#090A10" stroke="#1F2230"/>
+  <text x="392" y="136" fill="#71717A" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">AGENT EXECUTION TRACE</text>
+
+  <!-- User Prompt -->
+  <rect x="392" y="158" width="730" height="62" rx="10" fill="#131622" stroke="#262A3C"/>
+  <text x="414" y="184" fill="#10B981" font-family="ui-monospace, monospace" font-size="11">USER QUERY</text>
+  <text x="414" y="206" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">"Cross-check Q4 order SLA notes in Notion with pending orders in SQL."</text>
+
+  <!-- Tool Call Block -->
+  <rect x="392" y="238" width="730" height="162" rx="10" fill="#0D1318" stroke="#10B981" stroke-opacity="0.35"/>
+  <text x="414" y="266" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">1. MCP TOOL CALL -> notion.query_database("SLA Policies")</text>
+  <text x="414" y="294" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12">2. SPRING BOOT SQL GUARD -> SELECT region, COUNT(*) FROM orders WHERE sla_hours &gt; 24 GROUP BY region;</text>
+  <rect x="414" y="314" width="686" height="66" rx="8" fill="#080B10" stroke="#1F2937"/>
+  <text x="434" y="340" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">West: 14 orders (SLA target &lt; 24h)  |  South: 6 orders  |  North: 2 orders</text>
+  <text x="434" y="364" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">✓ Parameterized read-only query verified · 0 mutations · 42ms</text>
+
+  <!-- Synthesized Response -->
+  <rect x="392" y="420" width="730" height="182" rx="10" fill="#11131D" stroke="#252838"/>
+  <text x="414" y="450" fill="#E4E4E7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Unified Agent Answer</text>
+  <text x="414" y="482" fill="#D4D4D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Found 22 orders exceeding the 24h SLA defined in Notion ("Q4 Fulfillment Runbook").</text>
+  <text x="414" y="510" fill="#D4D4D8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">West region accounts for 63.6% of delayed items; matching Drive escalation sheet attached.</text>
+  <rect x="414" y="538" width="160" height="36" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="434" y="561" fill="#10B981" font-family="ui-monospace, monospace" font-size="12">SOURCE: NOTION</text>
+  <rect x="588" y="538" width="150" height="36" rx="8" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="608" y="561" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12">SOURCE: SQL</text>
+  <rect x="752" y="538" width="164" height="36" rx="8" fill="#A855F7" fill-opacity="0.14" stroke="#A855F7" stroke-opacity="0.4"/>
+  <text x="772" y="561" fill="#C084FC" font-family="ui-monospace, monospace" font-size="12">SOURCE: GDRIVE</text>
+</svg>
