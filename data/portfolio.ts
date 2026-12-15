@@ -99,9 +99,9 @@ export const DATA: Record<string, Item[]> = {
       ],
       "summary": "Java Full-Stack Developer shipping Spring Boot APIs, Next.js UIs & PostgreSQL schemas—plus Python/SQL automation at Go Fashion and Gemini/MCP tools.",
       "bullets": [
-        "Shipped 4 flagship apps (live Vercel deploy + 10 Vitest suites on CodeOrbit, 10–16 API routes each).",
-        "Merged PR in mui/mui-x (#24498) plus 6 active PRs across excalidraw, radix-ui, TanStack & shadcn/ui.",
-        "BE CS (8.55 CGPA), AWS Cloud Practitioner & QA-trained — Immediate / 15-day notice."
+        "4 flagship builds (live CodeOrbit deploy, 10–16 API routes & CI).",
+        "Merged PR in mui/mui-x (#24498) + 6 active OSS PRs (excalidraw, radix-ui, TanStack).",
+        "BE CS (8.55 CGPA) · AWS Cloud Practitioner · Immediate / 15-day notice."
       ],
       "quickJumps": [
         {
