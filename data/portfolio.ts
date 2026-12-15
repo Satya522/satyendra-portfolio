@@ -56,25 +56,15 @@ export const CONFIG = {
       "liveDemo": "",
       "previewImage": "/previews/nocode-dashboard.svg",
       "repoUrl": ""
-    },
-    "payroll-system": {
-      "liveDemo": "",
-      "previewImage": "/previews/payroll-system.svg",
-      "repoUrl": ""
-    },
-    "email-webapp": {
-      "liveDemo": "",
-      "previewImage": "/previews/email-webapp.svg",
-      "repoUrl": ""
     }
   }
 };
 export const HEADLINES: Record<string,string> = {
   "about": "Engineering with <em>clarity</em> <span class=\"muted-span\">&amp; real systems.</span>",
-  "experience": "Built through <em>real work</em> <span class=\"muted-span\">across ops &amp; teaching.</span>",
-  "projects": "Shipped <em>production builds</em> <span class=\"muted-span\">in Java, Next.js &amp; AI.</span>",
-  "stack": "Proof-backed <em>tech stack</em> <span class=\"muted-span\">from APIs to AI agents.</span>",
-  "credentials": "Verified <em>credentials</em> <span class=\"muted-span\">in CS, cloud &amp; QA.</span>",
+  "experience": "Built through <em>real work</em> <span class=\"muted-span\">across ops, QA &amp; teaching.</span>",
+  "projects": "Shipped <em>flagship builds</em> <span class=\"muted-span\">in Java, Next.js &amp; AI.</span>",
+  "stack": "Proof-backed <em>tech stack</em> <span class=\"muted-span\">from REST APIs to AI agents.</span>",
+  "credentials": "Verified <em>credentials</em> <span class=\"muted-span\">in CS, cloud &amp; open source.</span>",
   "contact": "Start a <em>conversation</em> <span class=\"muted-span\">&mdash; direct, zero friction.</span>"
 };
 export const DATA: Record<string, Item[]> = {
@@ -88,10 +78,10 @@ export const DATA: Record<string, Item[]> = {
       "status": "PROFILE",
       "isLive": true,
       "period": "THANE, INDIA",
-      "domain": "FULL-STACK",
+      "domain": "SDE-1",
       "accent": "#10B981",
       "accentSoft": "rgba(16, 185, 129, 0.16)",
-      "title": "Java Full-Stack Developer & AI Builder",
+      "title": "Java Full-Stack & AI Engineer",
       "subtitle": "BE CS (2024) &middot; <strong>8.55 CGPA</strong> &middot; AWS Certified",
       "telemetry": [
         {
@@ -99,19 +89,19 @@ export const DATA: Record<string, Item[]> = {
           "v": "BE CS · 8.55"
         },
         {
-          "k": "SHIPPED",
-          "v": "09 BUILDS"
+          "k": "FLAGSHIP",
+          "v": "04 APPS + 03 LABS"
         },
         {
           "k": "CLOUD",
           "v": "AWS CCP"
         }
       ],
-      "summary": "I build end-to-end web apps in Spring Boot, Next.js, TypeScript, and PostgreSQL—combining CS fundamentals with daily Python/SQL ops automation at Go Fashion.",
+      "summary": "Building production-ready web apps in Java (Spring Boot), Next.js, TypeScript, and PostgreSQL—grounded in QA testing and daily ops automation at Go Fashion.",
       "bullets": [
-        "Shipped 4 public full-stack apps on GitHub with JWT/Clerk auth, CI workflows, and Gemini AI.",
-        "Open Source Contributor with a merged PR in mui/mui-x and 6 active PRs across excalidraw, radix-ui, TanStack, shadcn/ui & Redocly.",
-        "Targeting Java Full-Stack, Backend (Spring Boot), and Full-Stack SDE-1 roles."
+        "Shipped 4 public full-stack apps (live Vercel demo on CodeOrbit, GitHub Actions CI, JWT/Clerk auth, PostgreSQL).",
+        "Open Source Contributor with a merged PR in mui/mui-x (#24498) and 6 active PRs (excalidraw, radix-ui, TanStack, shadcn/ui, Redocly).",
+        "Targeting Java Full-Stack, Spring Boot Backend, and Full-Stack SDE-1 roles."
       ],
       "quickJumps": [
         {
@@ -129,7 +119,7 @@ export const DATA: Record<string, Item[]> = {
         }
       ],
       "traceLabel": "Positioning Note",
-      "traceText": "Bridges enterprise Java/SQL backend engineering with TypeScript product polish and automated business ops.",
+      "traceText": "Focused on 3 SDE-1 pillars: Java/Spring Boot APIs, Next.js + TypeScript UIs, and schema-validated AI/SQL automation.",
       "stack": [
         "Java",
         "Spring Boot",
@@ -361,22 +351,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>AI Job Search &amp; Resume Platform</strong> &middot; Spring Boot + Next.js",
       "telemetry": [
         {
-          "k": "API",
-          "v": "SPRING BOOT"
+          "k": "AUTH",
+          "v": "JWT · RBAC"
         },
         {
-          "k": "DB",
-          "v": "POSTGRESQL"
+          "k": "PERSISTENCE",
+          "v": "SPRING JPA + PG"
         },
         {
           "k": "AI",
-          "v": "GEMINI API"
+          "v": "SCHEMA-SAFE JSON"
         }
       ],
-      "summary": "AI job-search platform pairing a Next.js client with a Spring Boot REST API and PostgreSQL.",
+      "summary": "Full-stack career platform separating a Next.js App Router client from a stateless Spring Boot REST API and PostgreSQL.",
       "bullets": [
-        "Tracks applications and resumes via Spring Data JPA & PostgreSQL.",
-        "Gemini API powers resume analysis, cover letters, and mock interviews."
+        "Built role-gated JWT APIs and Spring Data JPA repositories for tracking jobs, resumes, and notes.",
+        "Integrated schema-validated Gemini pipelines so malformed model output never breaks resume or mock-interview UIs."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Decoupled Next.js UI from Spring Boot via stateless JWT auth and strict CORS allowlists; enforced structured Gemini JSON schemas so malformed LLM outputs never break resume or interview views.",
@@ -422,22 +412,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>Typing Mastery &amp; Arcade Platform</strong> &middot; Next.js + Prisma",
       "telemetry": [
         {
-          "k": "TEXTS",
-          "v": "1,500+"
+          "k": "CONTENT",
+          "v": "25+ MODULES · 1,500+"
         },
         {
-          "k": "MODES",
-          "v": "25+ / 10 GAMES"
+          "k": "INPUT LOOP",
+          "v": "0MS CLIENT DIFF"
         },
         {
-          "k": "CI",
-          "v": "GH ACTIONS"
+          "k": "QUALITY",
+          "v": "GH ACTIONS CI"
         }
       ],
-      "summary": "Typing platform with 25+ modules, 10 arcade games, a learning roadmap, and 1,500+ texts.",
+      "summary": "High-responsiveness typing platform with 25+ skill modules, 10 arcade modes, and 1,500+ curated texts persisted in PostgreSQL.",
       "bullets": [
-        "Live WPM & accuracy analytics persisted via Prisma and PostgreSQL.",
-        "GitHub Actions CI validates every pull request automatically."
+        "Kept keystroke diffing in client memory for lag-free typing, batching WPM & accuracy telemetry to Prisma on completion.",
+        "Enforced typecheck and production build checks per PR via automated GitHub Actions workflows."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Kept per-keystroke diffing purely in client memory for zero input lag, batching Prisma/PostgreSQL telemetry writes on session end—guarded by GitHub Actions typecheck and build gates.",
@@ -483,22 +473,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>Interactive Code &amp; Memory Visualizer</strong> &middot; Next.js + Gemini",
       "telemetry": [
         {
-          "k": "TIMELINE",
-          "v": "SCRUBBABLE"
+          "k": "REPLAY",
+          "v": "O(1) SCRUBBER"
         },
         {
-          "k": "VIEW",
+          "k": "STATE",
           "v": "STACK + HEAP"
         },
         {
-          "k": "AI",
-          "v": "EXPLAINER"
+          "k": "SAFETY",
+          "v": "LOOP-BUDGET GUARD"
         }
       ],
-      "summary": "Visualizes call stack frames, heap memory, and algorithm steps on a scrubbable timeline.",
+      "summary": "Interactive code execution visualizer capturing immutable stack and heap snapshots onto a scrubbable timeline.",
       "bullets": [
-        "Gemini API explains every execution step alongside a built-in DSA & DB library.",
-        "Lets learners inspect recursion and state changes frame by frame."
+        "Implemented bounded step-budget execution so infinite-loop inputs fail safely without freezing the UI thread.",
+        "Paired frame-by-frame DSA/DB traces with Gemini step explanations for clear recursion debugging."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Pre-captures immutable frame snapshots with explicit step-budget / infinite-loop guards so forward and backward timeline scrubbing runs in O(1) without freezing the browser UI thread.",
@@ -532,33 +522,34 @@ export const DATA: Record<string, Item[]> = {
       "id": "codeorbit",
       "index": "04",
       "railTitle": "CodeOrbit",
-      "railSub": "Dev Tracks & Playground",
+      "railSub": "Live on Vercel · Dev Playground",
       "shortLabel": "CODEORBIT",
-      "status": "FLAGSHIP",
+      "status": "LIVE · FLAGSHIP",
+      "isLive": true,
       "period": "EDTECH · CI",
       "domain": "PLAYGROUND",
       "accent": "#A855F7",
       "accentSoft": "rgba(168, 85, 247, 0.16)",
       "title": "CodeOrbit",
-      "subtitle": "<strong>Developer Learning &amp; Coding Playground</strong> &middot; Next.js + Clerk",
+      "subtitle": "<strong>Deployed Coding &amp; DSA Playground</strong> &middot; Next.js + Clerk",
       "telemetry": [
         {
-          "k": "AUTH",
-          "v": "CLERK"
+          "k": "DEPLOY",
+          "v": "LIVE ON VERCEL"
         },
         {
-          "k": "IDE",
-          "v": "IN-BROWSER"
+          "k": "AUTH",
+          "v": "CLERK EDGE"
         },
         {
           "k": "SYNC",
-          "v": "PRISMA + CI"
+          "v": "IDEMPOTENT PRISMA"
         }
       ],
-      "summary": "Developer learning platform uniting DSA tracks, an in-browser playground, and an AI assistant.",
+      "summary": "Deployed developer learning workspace uniting structured DSA tracks, a browser sandbox, and AI coding hints.",
       "bullets": [
-        "Clerk auth with Prisma-backed progress syncing across coding challenges.",
-        "Backed by a CI pipeline for build and schema verification."
+        "Isolated auth at edge middleware via Clerk and prevented duplicate progress writes with idempotent Prisma upserts.",
+        "Shipped live at codeorbit-xi.vercel.app with schema and build verification in CI."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Isolated auth at the edge via Clerk middleware and used idempotent Prisma upsert writes for progress sync so rapid track completions never create duplicate state or race conditions.",
@@ -740,7 +731,7 @@ export const DATA: Record<string, Item[]> = {
       "bullets": [
         "Lets non-technical users explore live SQL metrics without writing queries."
       ],
-      "traceLabel": "Engineering Trade-Offs",
+      "traceLabel": "SQL Safety",
       "traceText": "Injected live table schemas into the LangChain prompt and restricted execution strictly to validated read-only SELECT statements before mapping result sets to Chart.js.",
       "stack": [
         "React.js",
@@ -765,124 +756,6 @@ export const DATA: Record<string, Item[]> = {
         {
           "title": "Chart.js",
           "sub": "Dynamic Charts"
-        }
-      ]
-    },
-    {
-      "id": "payroll-system",
-      "index": "04",
-      "railTitle": "Payroll Management",
-      "railSub": "Core Java + MySQL",
-      "shortLabel": "PAYROLL",
-      "status": "JAVA APP",
-      "period": "CORE JAVA",
-      "domain": "ENTERPRISE",
-      "accent": "#A855F7",
-      "accentSoft": "rgba(168, 85, 247, 0.16)",
-      "title": "Payroll Management System",
-      "subtitle": "<strong>Attendance &amp; Salary Engine</strong> &middot; Java + MySQL",
-      "telemetry": [
-        {
-          "k": "CORE",
-          "v": "JAVA OOP"
-        },
-        {
-          "k": "DB",
-          "v": "MYSQL · JDBC"
-        },
-        {
-          "k": "SCOPE",
-          "v": "AUTH + PAYROLL"
-        }
-      ],
-      "summary": "Java and MySQL system with role auth, live attendance tracking, and automated payroll.",
-      "bullets": [
-        "Computes monthly payouts directly from verified MySQL attendance ledgers."
-      ],
-      "traceLabel": "Engineering Trade-Offs",
-      "traceText": "Separated DAO persistence (using parameterized JDBC PreparedStatements against SQL injection) from payroll calculation services and role-gated access flows.",
-      "stack": [
-        "Java",
-        "MySQL",
-        "JDBC",
-        "Auth"
-      ],
-      "previewCaption": "Role Auth · Parameterized JDBC · Automated MySQL Payroll",
-      "archFlow": [
-        {
-          "title": "Auth Gate",
-          "sub": "Role Login"
-        },
-        {
-          "title": "Attendance",
-          "sub": "Live Tracker"
-        },
-        {
-          "title": "Java Core",
-          "sub": "Service Layer"
-        },
-        {
-          "title": "MySQL",
-          "sub": "Prepared JDBC"
-        }
-      ]
-    },
-    {
-      "id": "email-webapp",
-      "index": "05",
-      "railTitle": "Email System Web App",
-      "railSub": "Java JSP + SMTP Client",
-      "shortLabel": "SMTP APP",
-      "status": "JAVA WEB",
-      "period": "JAVA · JSP",
-      "domain": "MESSAGING",
-      "accent": "#10B981",
-      "accentSoft": "rgba(16, 185, 129, 0.16)",
-      "title": "Email System Web App",
-      "subtitle": "<strong>Web Mail Client with SMTP</strong> &middot; Java + JSP + MySQL",
-      "telemetry": [
-        {
-          "k": "TIER",
-          "v": "JAVA · JSP"
-        },
-        {
-          "k": "MAIL",
-          "v": "SMTP"
-        },
-        {
-          "k": "DB",
-          "v": "MYSQL"
-        }
-      ],
-      "summary": "Java JSP and MySQL web mail app with SMTP integration for composing and managing messages.",
-      "bullets": [
-        "Persists inbox/sent threads in MySQL with real-time SMTP dispatch."
-      ],
-      "traceLabel": "Engineering Trade-Offs",
-      "traceText": "Followed MVC separation across JSP templates, Java servlet mail controllers, and normalized MySQL message tables with graceful SMTP delivery error handling.",
-      "stack": [
-        "Java",
-        "JSP",
-        "MySQL",
-        "SMTP"
-      ],
-      "previewCaption": "MVC JSP Views · SMTP Transport · Normalized MySQL Threads",
-      "archFlow": [
-        {
-          "title": "JSP Views",
-          "sub": "Compose UI"
-        },
-        {
-          "title": "Java MVC",
-          "sub": "Mail Servlet"
-        },
-        {
-          "title": "SMTP Relay",
-          "sub": "Error-Handled"
-        },
-        {
-          "title": "MySQL",
-          "sub": "Inbox Threads"
         }
       ]
     }
@@ -1055,7 +928,7 @@ export const DATA: Record<string, Item[]> = {
         },
         {
           "skill": "Tooling",
-          "detail": "Git, IntelliJ IDEA, VS Code & Salesforce",
+          "detail": "Git, Docker, IntelliJ IDEA & VS Code",
           "proof": "DAILY STACK"
         }
       ],
@@ -1066,7 +939,7 @@ export const DATA: Record<string, Item[]> = {
         "GitHub Actions",
         "Regression QA",
         "Git",
-        "Salesforce"
+        "Docker"
       ]
     }
   ],
@@ -1103,7 +976,7 @@ export const DATA: Record<string, Item[]> = {
         "Completed two industry internships (Salesforce & Manual QA) before graduation."
       ],
       "traceLabel": "Academic Note",
-      "traceText": "8.55 CGPA reinforced by teaching core computer science and shipping 9 software systems.",
+      "traceText": "8.55 CGPA reinforced by teaching core CS and shipping 4 flagship full-stack apps + 3 AI labs.",
       "stack": [
         "BE CS",
         "8.55 CGPA",
@@ -1243,8 +1116,8 @@ export const DATA: Record<string, Item[]> = {
       "domain": "ARTIFACTS",
       "accent": "#A855F7",
       "accentSoft": "rgba(168, 85, 247, 0.16)",
-      "title": "Public Code, DSA & Dossier",
-      "subtitle": "Inspect live repos, open-source PRs, DSA &amp; <strong>2-page Resume PDF</strong>",
+      "title": "Public Code, DSA & Resume",
+      "subtitle": "Inspect live repos, open-source PRs, DSA &amp; <strong>Resume PDF</strong>",
       "summary": "Open-source contributor (mui-x, redocly-cli) with inspectable GitHub repositories, DSA profiles across LeetCode, HackerRank & GeeksforGeeks, and a downloadable PDF resume.",
       "credActions": [
         {

@@ -4,8 +4,8 @@ import { DATA } from '../data/portfolio';
 const LABELS: Record<string, string> = {
   about: 'About',
   experience: 'Work Experience',
-  projectsFlagship: 'Flagship Projects',
-  projectsLabs: 'AI & Java Labs',
+  projectsFlagship: 'Flagship Projects (04)',
+  projectsLabs: 'AI & MCP Labs (03)',
   stack: 'Tech Stack',
   credentials: 'Credentials',
   contact: 'Contact',
@@ -23,7 +23,7 @@ export default function Page() {
             <h2>{label(k)}</h2>
             {items.map((it) => (
               <article key={it.id}>
-                <h3>{it.title}</h3>
+                <h3>{it.title}{it.railTitle && it.railTitle !== it.title ? ` — ${it.railTitle}` : ''}{it.period ? ` (${it.period})` : ''}</h3>
                 <p>{it.summary ?? it.railSub}</p>
                 {it.bullets && <ul>{it.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
                 {it.stack && <p>{it.stack.join(', ')}</p>}

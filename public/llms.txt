@@ -1,26 +1,27 @@
 # Satyendra Kumar
-> Java Full-Stack Developer & AI Builder (Spring Boot, Next.js, TypeScript, PostgreSQL, Gemini/MCP). BE CS 2024, 8.55 CGPA, AWS Certified Cloud Practitioner. Based in Thane, Maharashtra, India. Open to SDE-1 roles.
+> Java Full-Stack & AI Engineer (Spring Boot, Next.js, TypeScript, PostgreSQL, Gemini/MCP). BE CS 2024, 8.55 CGPA, AWS Certified Cloud Practitioner. Based in Thane, Maharashtra, India. Open to SDE-1 roles.
 
 ## Start here
-- [1-Page Brief](https://sk7312.vercel.app/#brief): experience, projects, proof status and availability in one view
-- [Portfolio](https://sk7312.vercel.app/): full interactive site
+- [1-Page Brief](https://sk7312.vercel.app/#brief): experience, flagship projects, open-source proof, and availability
+- [Portfolio](https://sk7312.vercel.app/): full interactive showcase
 
-## Profiles
-- [GitHub](https://github.com/Satya522)
-- [LinkedIn](https://linkedin.com/in/satyendra7312)
-- [LeetCode](https://leetcode.com/Satya522)
-- [HackerRank](https://www.hackerrank.com/profile/Satya522)
-- [GeeksforGeeks](https://www.geeksforgeeks.org/user/satyendra7312/)
+## Experience
+- **Online Operations Associate — Go Fashion (India) Limited** (09/2025 — Present): E-commerce dataset reconciliation and recurring BI automation across Python, SQL, Power BI, SAP, VBA & Apps Script.
+- **IT Faculty — AAR English School** (06/2024 — 08/2025): Taught Java, Python, JS & MySQL; mentored student GitHub deployments.
+- **Manual QA Testing Intern — Ramraj Technology Solutions** (07/2023 — 08/2023): Executed functional, regression & integration test suites.
+- **Salesforce Developer Intern — SmartInternz** (01/2023 — 03/2023): CRM workflow automation & custom data modeling.
+
+## Flagship Projects (04) + AI & MCP Labs (03)
+- [JOB-HUNTER](https://github.com/Satya522/JOB-HUNTER): Spring Boot JWT REST API + Next.js + PostgreSQL + schema-safe Gemini career platform
+- [TypeForge](https://github.com/Satya522/TypeForge): Next.js + Prisma typing platform (25+ modules, 10 games, 1,500+ texts, GitHub Actions CI)
+- [CodeTrace](https://github.com/Satya522/CodeTrace): O(1) scrubbable execution visualizer (stack + heap snapshots, loop-budget guard, Gemini explainer)
+- [CodeOrbit](https://github.com/Satya522/codeorbit) ([Live Demo](https://codeorbit-xi.vercel.app)): Deployed Clerk-auth coding playground & DSA tracks with idempotent Prisma sync
+- AI & MCP Labs: MCP AI Assistant (read-only SQL guard), AI Workflow Automation (n8n + OpenAI), NL-to-SQL AI Dashboard Builder (LangChain + Chart.js)
 
 ## Open Source Contributions
 - [mui/mui-x#24498](https://github.com/mui/mui-x/pull/24498) (Merged): `[charts] Fix theme augmentation typings`
 - Active PRs across `excalidraw/excalidraw`, `radix-ui/primitives`, `TanStack/query`, `TanStack/table`, `shadcn-ui/ui`, and `Redocly/redocly-cli`
 
-## Flagship projects
-- [JOB-HUNTER](https://github.com/Satya522/JOB-HUNTER): Spring Boot + Next.js + PostgreSQL + Gemini job-search platform
-- [TypeForge](https://github.com/Satya522/TypeForge): Next.js + Prisma typing platform with CI
-- [CodeTrace](https://github.com/Satya522/CodeTrace): scrubbable call-stack and heap visualizer
-- [CodeOrbit](https://github.com/Satya522/codeorbit) ([Live Demo](https://codeorbit-xi.vercel.app)): Clerk-auth learning playground
-
-## Contact
-- dev.sk7312@gmail.com
+## Profiles & Contact
+- [GitHub](https://github.com/Satya522) · [LinkedIn](https://linkedin.com/in/satyendra7312) · [LeetCode](https://leetcode.com/Satya522) · [HackerRank](https://www.hackerrank.com/profile/Satya522) · [GeeksforGeeks](https://www.geeksforgeeks.org/user/satyendra7312/)
+- dev.sk7312@gmail.com · +91 9792611402

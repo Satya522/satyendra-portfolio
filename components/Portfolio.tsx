@@ -615,7 +615,7 @@ export default function Portfolio() {
             <div className={'proj-subtoggle' + (mode === 'projects' ? ' is-visible' : '')}>
               <button className={'subtoggle-btn' + (tab === 'flagship' ? ' is-active' : '')} type="button" onClick={() => { setTab('flagship'); setIdx(0); }}>FLAGSHIP (04)</button>
               <span className="subtoggle-sep">|</span>
-              <button className={'subtoggle-btn' + (tab === 'labs' ? ' is-active' : '')} type="button" onClick={() => { setTab('labs'); setIdx(0); }}>AI &amp; JAVA LABS (05)</button>
+              <button className={'subtoggle-btn' + (tab === 'labs' ? ' is-active' : '')} type="button" onClick={() => { setTab('labs'); setIdx(0); }}>AI &amp; MCP LABS (03)</button>
               <span className="subtoggle-sep">|</span>
               <button className={'subtoggle-btn' + (tab === 'github' ? ' is-active' : '')} type="button" onClick={() => { setTab('github'); setIdx(0); }}>LIVE GITHUB ({String(gh.repos.length).padStart(2, '0')})</button>
             </div>
@@ -710,7 +710,7 @@ export default function Portfolio() {
               <div className="modal-header"><div><div className="modal-kicker">1-PAGE RECRUITER BRIEF · 15-SECOND SCAN · PRESS B</div><Dialog.Title className="modal-name">Satyendra Kumar</Dialog.Title></div><Dialog.Close className="modal-close" aria-label="Close">✕</Dialog.Close></div>
               <div className="modal-body sheet-scroll">
                 <div className="brief-scan">
-                  {([['TARGET ROLES', L.targetRoles], ['AVAILABILITY', L.noticePeriod], ['LOCATIONS', L.locations], ['PROOF', `${ALL_PROJECTS.filter((p) => PROJ[p.id]?.repoUrl).length} flagship · ${gh.stats.publicRepos} public repos · ${gh.stats.mergedPRs} merged OSS PR`]] as const).map(([k, v]) => <div className="brief-cell" key={k}><b>{k}</b><span>{v}</span></div>)}
+                  {([['TARGET ROLES', L.targetRoles], ['AVAILABILITY', L.noticePeriod], ['LOCATIONS', L.locations], ['PROOF', `${DATA.projectsFlagship.length} flagship · ${DATA.projectsLabs.length} AI labs · ${gh.stats.mergedPRs} merged OSS PR`]] as const).map(([k, v]) => <div className="brief-cell" key={k}><b>{k}</b><span>{v}</span></div>)}
                 </div>
                 <div className="brief-meta"><span>UPDATED {UPDATED.toUpperCase()}</span><span>8.55 CGPA</span><span>AWS CCP</span><span>OPEN SOURCE ({gh.openSourcePRs.length} PRs)</span></div>
                 <div className="brief-export">
@@ -723,7 +723,7 @@ export default function Portfolio() {
                 </div>
                 <section>
                   <h3 className="modal-kicker" style={{ marginTop: 22 }}>EXPERIENCE</h3>
-                  {DATA.experience.map((r) => (<div className="sheet-entry" key={r.id}><div className="sheet-entry-title">{r.title}</div><p className="spot-summary">{r.period} · {r.summary}</p></div>))}
+                  {DATA.experience.map((r) => (<div className="sheet-entry" key={r.id}><div className="sheet-entry-title">{r.title} — {r.railTitle}</div><p className="spot-summary">{r.period} · {r.summary}</p></div>))}
                 </section>
                 <section>
                   <h3 className="modal-kicker" style={{ marginTop: 22 }}>OPEN SOURCE CONTRIBUTIONS</h3>
@@ -738,8 +738,9 @@ export default function Portfolio() {
                   ))}
                 </section>
                 <section>
-                  <h3 className="modal-kicker" style={{ marginTop: 22 }}>PROJECTS</h3>
-                  {ALL_PROJECTS.map((r) => (<div className="sheet-entry" key={r.id}><div className="sheet-entry-title">{r.title}<span className={'proof-badge' + (PROJ[r.id]?.repoUrl ? ' ok' : '')}>{PROJ[r.id]?.repoUrl ? 'REPO ✓' : 'CASE ONLY'}</span>{PROJ[r.id]?.liveDemo && <span className="proof-badge ok">LIVE ✓</span>}</div><p className="spot-summary">{r.period} · {r.summary}</p></div>))}
+                  <h3 className="modal-kicker" style={{ marginTop: 22 }}>FLAGSHIP BUILDS ({DATA.projectsFlagship.length})</h3>
+                  {DATA.projectsFlagship.map((r) => (<div className="sheet-entry" key={r.id}><div className="sheet-entry-title">{r.title}<span className={'proof-badge' + (PROJ[r.id]?.repoUrl ? ' ok' : '')}>{PROJ[r.id]?.repoUrl ? 'REPO ✓' : 'CASE ONLY'}</span>{PROJ[r.id]?.liveDemo && <span className="proof-badge ok">LIVE ✓</span>}</div><p className="spot-summary">{r.period} · {r.summary}</p></div>))}
+                  <div className="sheet-entry"><div className="sheet-entry-title">AI &amp; MCP Labs ({DATA.projectsLabs.length})</div><p className="spot-summary">{DATA.projectsLabs.map((l) => l.title).join(' · ')}</p></div>
                 </section>
               </div>
             </Dialog.Content>
@@ -908,7 +909,7 @@ function Dossier({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bool
       <Dialog.Portal>
         <Dialog.Overlay className="modal-backdrop is-open">
           <Dialog.Content className="modal-card" aria-describedby={undefined} onOpenAutoFocus={(e) => e.preventDefault()}>
-            <div className="modal-header"><div><div className="modal-kicker">RECRUITER DOSSIER</div><Dialog.Title className="modal-name">Satyendra Kumar</Dialog.Title><div className="modal-role">Java Full-Stack Developer &amp; AI Builder</div></div><Dialog.Close className="modal-close" aria-label="Close">✕</Dialog.Close></div>
+            <div className="modal-header"><div><div className="modal-kicker">RECRUITER DOSSIER</div><Dialog.Title className="modal-name">Satyendra Kumar</Dialog.Title><div className="modal-role">Java Full-Stack &amp; AI Engineer</div></div><Dialog.Close className="modal-close" aria-label="Close">✕</Dialog.Close></div>
             <div className="modal-body">
               <div className="stack-ledger">{rows.map(([k, v]) => <div className="ledger-row" key={k}><span className="ledger-k">{k}</span><span className="ledger-v">{v}</span></div>)}</div>
               <div className="brief-export" style={{ marginTop: 18 }}>
