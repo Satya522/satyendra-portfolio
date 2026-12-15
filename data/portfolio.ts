@@ -82,7 +82,7 @@ export const DATA: Record<string, Item[]> = {
       "accent": "#10B981",
       "accentSoft": "rgba(16, 185, 129, 0.16)",
       "title": "Java Full-Stack Developer",
-      "subtitle": "<strong>Spring Boot &middot; Next.js &middot; PostgreSQL</strong> &middot; Merged PR in mui/mui-x &middot; AWS Certified &middot; Open to SDE-1",
+      "subtitle": "<strong>Spring Boot &middot; Next.js &middot; PostgreSQL</strong> &middot; mui/mui-x PR &middot; AWS Certified &middot; Open to SDE-1",
       "telemetry": [
         {
           "k": "BUILDS",
@@ -97,11 +97,11 @@ export const DATA: Record<string, Item[]> = {
           "v": "1 MERGED · 6 PRs"
         }
       ],
-      "summary": "Java Full-Stack Developer building Spring Boot REST APIs, Next.js UIs, and PostgreSQL schemas—with Python/SQL ops automation at Go Fashion and applied Gemini/MCP bonus skills.",
+      "summary": "Java Full-Stack Developer shipping Spring Boot APIs, Next.js UIs & PostgreSQL schemas—plus Python/SQL automation at Go Fashion and Gemini/MCP tools.",
       "bullets": [
-        "Shipped 4 flagship builds (live Vercel deploy + 10 Vitest suites on CodeOrbit) backed by 10–16 API routes per app.",
-        "Open Source Contributor with a merged PR in mui/mui-x (#24498) and 6 active PRs across excalidraw, radix-ui, TanStack & shadcn/ui.",
-        "BE Computer Science (8.55 CGPA), AWS Certified Cloud Practitioner, and QA-trained — Immediate / 15-day notice for SDE-1."
+        "Shipped 4 flagship apps (live Vercel deploy + 10 Vitest suites on CodeOrbit, 10–16 API routes each).",
+        "Merged PR in mui/mui-x (#24498) plus 6 active PRs across excalidraw, radix-ui, TanStack & shadcn/ui.",
+        "BE CS (8.55 CGPA), AWS Cloud Practitioner & QA-trained — Immediate / 15-day notice."
       ],
       "quickJumps": [
         {
