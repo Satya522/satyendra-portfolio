@@ -2334,8 +2334,8 @@
     @media (max-width: 900px) { .spotlight-col::after, .spotlight-col::before, .exif-strip { display: none; } }
     @media (prefers-reduced-motion: reduce) { .editorial-headline em::after { transform: none; } }
 
-    /* ---- Premium layer: depth, light, gloss, choreography ---- */
-    html { text-rendering: optimizeLegibility; font-kerning: normal; }
+    /* ---- Fast font shaping ---- */
+    html { text-rendering: auto; font-kerning: normal; }
     .digit-cell, .ist-clock, .cmd-kbd, .telemetry-strip, .exif-strip, .brief-cell span { font-variant-numeric: tabular-nums; }
 
     /* Vignette: pulls the eye to the centre stage */
@@ -2373,10 +2373,8 @@
     .bezel-section { animation: riseIn .9s var(--ease-expo) .24s backwards; }
     .minimal-footer { animation: riseIn .9s var(--ease-expo) .32s backwards; }
 
-    /* ---- Living aurora mesh backdrop + smooth accent crossfade ---- */
-    @property --accent { syntax: '<color>'; inherits: true; initial-value: #10B981; }
-    @property --accent-soft { syntax: '<color>'; inherits: true; initial-value: rgba(16, 185, 129, 0.16); }
-    html.theme-swap { transition: --accent .65s ease, --accent-soft .65s ease; }
+    /* ---- Living aurora mesh backdrop (no @property DOM-wide inheritance overhead) ---- */
+    html.theme-swap { transition: color .35s ease, border-color .35s ease; }
 
     .arch-grid, .grid-lens { display: none !important; }
 

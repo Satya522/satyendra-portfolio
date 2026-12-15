@@ -1,5 +1,7 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
+const TailorModal = dynamic(() => import('./TailorModal').then((m) => m.TailorModal), { ssr: false });
 import * as Dialog from '@radix-ui/react-dialog';
 import { Command } from 'cmdk';
 import { Toaster, toast } from 'sonner';
@@ -7,7 +9,6 @@ import { CONFIG, DATA, HEADLINES, type Item } from '../data/portfolio';
 import { ALL_PROJECTS, PROJ, UPDATED, briefJson, briefMarkdown, briefVcard, download } from '../lib/brief';
 import { FALLBACK_GITHUB, type GitHubPayload, type OpenSourcePR } from '../lib/github';
 import { SEASONS, getAutoSeason, type ActiveSeason, type SeasonChoice } from '../lib/seasons';
-import { TailorModal } from './TailorModal';
 
 const MODES = ['about', 'experience', 'projects', 'stack', 'credentials', 'contact'] as const;
 type Mode = (typeof MODES)[number];
@@ -451,17 +452,21 @@ export default function Portfolio() {
     r.setProperty('--season-bg', seasonMeta.bg);
   }, [themeAccent, themeAccentSoft, seasonMeta.accentSecondary, seasonMeta.bg]);
   useEffect(() => {
-    const t = () => setClock(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()));
-    t(); const id = setInterval(t, 15000); return () => clearInterval(id);
+    const t = () => startTransition(() => setClock(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date())));
+    const id0 = window.setTimeout(t, 400);
+    const id = setInterval(t, 15000);
+    return () => { clearTimeout(id0); clearInterval(id); };
   }, []);
   useEffect(() => {
-    setAutoSeason(getAutoSeason(new Date()));
-    try {
-      const saved = localStorage.getItem('sk_season_theme') as SeasonChoice | null;
-      if (saved && (saved === 'auto' || saved in SEASONS)) setSeasonChoice(saved);
-      const savedFx = localStorage.getItem('sk_season_fx');
-      if (savedFx !== null && !Number.isNaN(+savedFx)) setFxIntensity(Math.max(0, Math.min(100, +savedFx)));
-    } catch {}
+    startTransition(() => {
+      setAutoSeason(getAutoSeason(new Date()));
+      try {
+        const saved = localStorage.getItem('sk_season_theme') as SeasonChoice | null;
+        if (saved && (saved === 'auto' || saved in SEASONS)) setSeasonChoice(saved);
+        const savedFx = localStorage.getItem('sk_season_fx');
+        if (savedFx !== null && !Number.isNaN(+savedFx)) setFxIntensity(Math.max(0, Math.min(100, +savedFx)));
+      } catch {}
+    });
     return () => { revealTimers.current.forEach((id) => clearTimeout(id)); };
   }, []);
   useEffect(() => {
@@ -507,15 +512,31 @@ export default function Portfolio() {
   };
   useEffect(() => {
     let active = true;
-    fetch('/api/github')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: GitHubPayload | null) => { if (active && d && Array.isArray(d.repos) && d.repos.length > 0) setGh(d); })
-      .catch(() => {});
-    fetch('/api/contact')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { configured?: boolean } | null) => { if (active && d?.configured) setContactApiReady(true); })
-      .catch(() => {});
-    return () => { active = false; };
+    let fetched = false;
+    const load = () => {
+      if (!active || fetched) return;
+      fetched = true;
+      window.clearTimeout(timer);
+      removeEventListener('pointerdown', load);
+      removeEventListener('keydown', load);
+      fetch('/api/github')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: GitHubPayload | null) => { if (active && d && Array.isArray(d.repos) && d.repos.length > 0) startTransition(() => setGh(d)); })
+        .catch(() => {});
+      fetch('/api/contact')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { configured?: boolean } | null) => { if (active && d?.configured) startTransition(() => setContactApiReady(true)); })
+        .catch(() => {});
+    };
+    addEventListener('pointerdown', load, { passive: true, once: true });
+    addEventListener('keydown', load, { passive: true, once: true });
+    const timer = window.setTimeout(load, 5000);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      removeEventListener('pointerdown', load);
+      removeEventListener('keydown', load);
+    };
   }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -710,7 +731,7 @@ export default function Portfolio() {
         </footer>
       </div>
 
-      <Dialog.Root open={brief} onOpenChange={setBrief}>
+      {brief && <Dialog.Root open={brief} onOpenChange={setBrief}>
         <Dialog.Portal>
           <Dialog.Overlay className="modal-backdrop is-open">
             <Dialog.Content className="modal-card modal-sheet" aria-describedby={undefined} onOpenAutoFocus={(e) => e.preventDefault()}>
@@ -753,9 +774,9 @@ export default function Portfolio() {
             </Dialog.Content>
           </Dialog.Overlay>
         </Dialog.Portal>
-      </Dialog.Root>
+      </Dialog.Root>}
 
-      <Dialog.Root open={cmd} onOpenChange={setCmd}>
+      {cmd && <Dialog.Root open={cmd} onOpenChange={setCmd}>
         <Dialog.Portal>
           <Dialog.Overlay className="modal-backdrop is-open">
             <Dialog.Content className="cmd-card" aria-describedby={undefined}>
@@ -785,10 +806,10 @@ export default function Portfolio() {
             </Dialog.Content>
           </Dialog.Overlay>
         </Dialog.Portal>
-      </Dialog.Root>
-      <ArchModal item={item} open={arch} onOpenChange={setArch} />
-      <Dossier open={dossier} onOpenChange={setDossier} />
-      <TailorModal open={tailor} onOpenChange={setTailor} />
+      </Dialog.Root>}
+      {arch && <ArchModal item={item} open={arch} onOpenChange={setArch} />}
+      {dossier && <Dossier open={dossier} onOpenChange={setDossier} />}
+      {tailor && <TailorModal open={tailor} onOpenChange={setTailor} />}
       <Toaster theme="dark" position="bottom-center" />
     </main>
   );
