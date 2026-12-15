@@ -1,5 +1,5 @@
 /* Portfolio configuration, career history, projects, and technical stack data. */
-export interface Item { id:string; index:string; railTitle:string; railSub:string; shortLabel:string; status:string; isLive?:boolean; period:string; domain:string; accent:string; accentSoft:string; title:string; subtitle:string; telemetry?:{k:string;v:string}[]; summary?:string; bullets?:string[]; quickJumps?:{label:string;mode?:string;action?:string;accent?:boolean}[]; ledger?:{k:string;v:string}[]; proofRows?:{skill:string;detail:string;proof:string}[]; isContactLedger?:boolean; isContactForm?:boolean; traceLabel?:string; traceText?:string; stack?:string[]; [k:string]:unknown }
+export interface Item { id:string; index:string; railTitle:string; railSub:string; shortLabel:string; status:string; isLive?:boolean; period:string; domain:string; accent:string; accentSoft:string; title:string; subtitle:string; telemetry?:{k:string;v:string}[]; summary?:string; bullets?:string[]; quickJumps?:{label:string;mode?:string;action?:string;href?:string;accent?:boolean}[]; ledger?:{k:string;v:string}[]; proofRows?:{skill:string;detail:string;proof:string}[]; isContactLedger?:boolean; isContactForm?:boolean; traceLabel?:string; traceText?:string; stack?:string[]; [k:string]:unknown }
 export const CONFIG = {
   "portfolioUrl": "https://sk7312.vercel.app/",
   "resumePdfUrl": "/Satyendra_Kumar_Resume.pdf",
@@ -60,10 +60,10 @@ export const CONFIG = {
   }
 };
 export const HEADLINES: Record<string,string> = {
-  "about": "Engineering with <em>clarity</em> <span class=\"muted-span\">&amp; real systems.</span>",
+  "about": "Java <em>Full-Stack</em> <span class=\"muted-span\">Developer.</span>",
   "experience": "Built through <em>real work</em> <span class=\"muted-span\">across ops, QA &amp; teaching.</span>",
-  "projects": "Shipped <em>flagship builds</em> <span class=\"muted-span\">in Java, Next.js &amp; AI.</span>",
-  "stack": "Proof-backed <em>tech stack</em> <span class=\"muted-span\">from REST APIs to AI agents.</span>",
+  "projects": "Shipped <em>flagship builds</em> <span class=\"muted-span\">in Java, Next.js &amp; SQL.</span>",
+  "stack": "Proof-backed <em>tech stack</em> <span class=\"muted-span\">from REST APIs to CI/CD.</span>",
   "credentials": "Verified <em>credentials</em> <span class=\"muted-span\">in CS, cloud &amp; open source.</span>",
   "contact": "Start a <em>conversation</em> <span class=\"muted-span\">&mdash; direct, zero friction.</span>"
 };
@@ -73,35 +73,35 @@ export const DATA: Record<string, Item[]> = {
       "id": "story",
       "index": "01",
       "railTitle": "The Story",
-      "railSub": "Java Full-Stack & AI",
+      "railSub": "Spring Boot · Next.js · PostgreSQL",
       "shortLabel": "STORY",
       "status": "PROFILE",
       "isLive": true,
       "period": "THANE, INDIA",
-      "domain": "SDE-1",
+      "domain": "OPEN TO SDE-1",
       "accent": "#10B981",
       "accentSoft": "rgba(16, 185, 129, 0.16)",
-      "title": "Java Full-Stack & AI Engineer",
-      "subtitle": "BE CS (2024) &middot; <strong>8.55 CGPA</strong> &middot; AWS Certified",
+      "title": "Java Full-Stack Developer",
+      "subtitle": "<strong>Spring Boot &middot; Next.js &middot; PostgreSQL</strong> &middot; Merged PR in mui/mui-x &middot; AWS Certified &middot; Open to SDE-1",
       "telemetry": [
+        {
+          "k": "BUILDS",
+          "v": "4 FLAGSHIP + 3 LABS"
+        },
         {
           "k": "DEGREE",
           "v": "BE CS · 8.55"
         },
         {
-          "k": "FLAGSHIP",
-          "v": "04 APPS + 03 LABS"
-        },
-        {
-          "k": "CLOUD",
-          "v": "AWS CCP"
+          "k": "OPEN SOURCE",
+          "v": "1 MERGED · 6 PRs"
         }
       ],
-      "summary": "Building production-ready web apps in Java (Spring Boot), Next.js, TypeScript, and PostgreSQL—grounded in QA testing and daily ops automation at Go Fashion.",
+      "summary": "Java Full-Stack Developer building Spring Boot REST APIs, Next.js UIs, and PostgreSQL schemas—with Python/SQL ops automation at Go Fashion and applied Gemini/MCP bonus skills.",
       "bullets": [
-        "Shipped 4 public full-stack apps (live Vercel demo on CodeOrbit, GitHub Actions CI, JWT/Clerk auth, PostgreSQL).",
-        "Open Source Contributor with a merged PR in mui/mui-x (#24498) and 6 active PRs (excalidraw, radix-ui, TanStack, shadcn/ui, Redocly).",
-        "Targeting Java Full-Stack, Spring Boot Backend, and Full-Stack SDE-1 roles."
+        "Shipped 4 flagship builds (live Vercel deploy + 10 Vitest suites on CodeOrbit) backed by 10–16 API routes per app.",
+        "Open Source Contributor with a merged PR in mui/mui-x (#24498) and 6 active PRs across excalidraw, radix-ui, TanStack & shadcn/ui.",
+        "BE Computer Science (8.55 CGPA), AWS Certified Cloud Practitioner, and QA-trained — Immediate / 15-day notice for SDE-1."
       ],
       "quickJumps": [
         {
@@ -110,8 +110,8 @@ export const DATA: Record<string, Item[]> = {
           "accent": true
         },
         {
-          "label": "View Work History →",
-          "mode": "experience"
+          "label": "Merged PR: mui/mui-x ↗",
+          "href": "https://github.com/mui/mui-x/pull/24498"
         },
         {
           "label": "Read 1-Page Brief ↗",
@@ -226,20 +226,20 @@ export const DATA: Record<string, Item[]> = {
       "id": "go-fashion",
       "index": "01",
       "railTitle": "Go Fashion (India) Ltd",
-      "railSub": "Online Operations Associate",
+      "railSub": "Online Operations · Sep 2025–Now",
       "shortLabel": "2025–NOW",
       "status": "ACTIVE NODE",
       "isLive": true,
-      "period": "09/2025 — PRESENT",
+      "period": "SEP 2025 — PRESENT",
       "domain": "DATA OPS",
       "accent": "#10B981",
       "accentSoft": "rgba(16, 185, 129, 0.16)",
-      "title": "Online Operations Associate",
-      "subtitle": "<strong>Go Fashion (India) Limited</strong> &middot; Kalyan, MH",
-      "summary": "Automating e-commerce data workflows and recurring BI reporting across Python, SQL, Power BI, and SAP.",
+      "title": "Online Operations Associate · Go Fashion · Sep 2025 – Present",
+      "subtitle": "<strong>Go Fashion (India) Limited</strong> &middot; Sep 2025 – Present &middot; Kalyan, MH",
+      "summary": "Automating e-commerce data reconciliation and BI reporting workflows across Python, SQL, Power BI, and SAP.",
       "bullets": [
-        "Process and reconcile operational online business datasets using Python, SQL, Power BI, Excel, Google Sheets & SAP.",
-        "Replaced manual reporting steps with reusable VBA and Google Apps Script workflow automations and internal ops coordination."
+        "Automated operational dataset checks and reporting flows using Python, SQL, VBA, and Google Apps Script.",
+        "Reconcile live e-commerce metrics across Power BI, Excel, Google Sheets, and SAP with internal ops teams."
       ],
       "traceLabel": "Engineering Bridge",
       "traceText": "Applies software engineering rigor to live retail data pipelines while actively shipping Spring Boot and Next.js applications.",
@@ -255,19 +255,19 @@ export const DATA: Record<string, Item[]> = {
       "id": "aar-school",
       "index": "02",
       "railTitle": "AAR English School",
-      "railSub": "IT Faculty & Tech Mentor",
+      "railSub": "IT Faculty · Jun 2024–Aug 2025",
       "shortLabel": "2024–25",
       "status": "COMPLETED",
-      "period": "06/2024 — 08/2025",
+      "period": "JUN 2024 — AUG 2025",
       "domain": "MENTORSHIP",
       "accent": "#38BDF8",
       "accentSoft": "rgba(56, 189, 248, 0.16)",
-      "title": "IT Faculty",
-      "subtitle": "<strong>AAR English School</strong> &middot; Maharashtra",
-      "summary": "Taught programming and web fundamentals, maintained lab IT infrastructure, and mentored student GitHub deployments.",
+      "title": "IT Faculty · AAR English School · Jun 2024 – Aug 2025",
+      "subtitle": "<strong>AAR English School</strong> &middot; Jun 2024 – Aug 2025 &middot; Maharashtra",
+      "summary": "Taught Java, Python, JS & MySQL over 14 months while maintaining lab IT infrastructure and GitHub mentorship.",
       "bullets": [
-        "Taught Java, Python, JavaScript, HTML/CSS & MySQL with structured labs and hands-on assessments.",
-        "Maintained lab networks, hardware, and backups while guiding students to publish portfolio apps on GitHub."
+        "Led coding labs in Core Java, Python, JavaScript & MySQL while mentoring student GitHub project deployments.",
+        "Managed school lab networking, systems hardware, and scheduled environment backups."
       ],
       "traceLabel": "Engineering Bridge",
       "traceText": "Teaching Core Java, SQL, and web development daily sharpened root-cause debugging and crisp technical communication.",
@@ -283,19 +283,19 @@ export const DATA: Record<string, Item[]> = {
       "id": "ramraj-qa",
       "index": "03",
       "railTitle": "Ramraj Technology",
-      "railSub": "Manual QA Testing Intern",
+      "railSub": "QA Testing Intern · Jul–Aug 2023",
       "shortLabel": "2023 · QA",
       "status": "COMPLETED",
-      "period": "07/2023 — 08/2023",
+      "period": "JUL 2023 — AUG 2023",
       "domain": "QA TESTING",
       "accent": "#F59E0B",
       "accentSoft": "rgba(245, 158, 11, 0.16)",
-      "title": "Manual Software Testing Intern",
-      "subtitle": "<strong>Ramraj Technology Solutions</strong> &middot; India",
-      "summary": "Engineered functional, regression, and integration test suites in tight feedback loops with dev teams.",
+      "title": "Manual QA Testing Intern · Ramraj Technology · Jul – Aug 2023",
+      "subtitle": "<strong>Ramraj Technology Solutions</strong> &middot; Jul 2023 – Aug 2023 &middot; India",
+      "summary": "Executed functional, regression, and integration test suites in tight feedback loops with engineering teams.",
       "bullets": [
-        "Designed and executed structured test cases covering functional, regression & integration workflows.",
-        "Documented reproducible defect reports with clear steps and partnered with developers through resolution."
+        "Authored and ran structured regression & integration test cases catching edge-case bugs before release.",
+        "Filed reproducible defect reports and verified fixes directly with dev teams."
       ],
       "traceLabel": "Engineering Bridge",
       "traceText": "Built a defensive engineering mindset—catching edge cases, contract mismatches, and state bugs before code ships.",
@@ -310,15 +310,15 @@ export const DATA: Record<string, Item[]> = {
       "id": "smartinternz",
       "index": "04",
       "railTitle": "SmartInternz",
-      "railSub": "Salesforce Developer Intern",
+      "railSub": "Salesforce Intern · Jan–Mar 2023",
       "shortLabel": "2023 · CRM",
       "status": "COMPLETED",
-      "period": "01/2023 — 03/2023",
+      "period": "JAN 2023 — MAR 2023",
       "domain": "CLOUD CRM",
       "accent": "#A855F7",
       "accentSoft": "rgba(168, 85, 247, 0.16)",
-      "title": "Salesforce Developer Intern",
-      "subtitle": "<strong>SmartInternz</strong> &middot; Remote",
+      "title": "Salesforce Developer Intern · SmartInternz · Jan – Mar 2023",
+      "subtitle": "<strong>SmartInternz</strong> &middot; Jan 2023 – Mar 2023 &middot; Remote",
       "summary": "Built an automated vehicle & property management application on Salesforce.",
       "bullets": [
         "Developed vehicle and property management modules backed by custom relational data models.",
@@ -351,22 +351,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>AI Job Search &amp; Resume Platform</strong> &middot; Spring Boot + Next.js",
       "telemetry": [
         {
+          "k": "ENDPOINTS",
+          "v": "10 ROUTES / 5 JPA"
+        },
+        {
           "k": "AUTH",
-          "v": "JWT · RBAC"
+          "v": "STATELESS JWT"
         },
         {
-          "k": "PERSISTENCE",
-          "v": "SPRING JPA + PG"
-        },
-        {
-          "k": "AI",
-          "v": "SCHEMA-SAFE JSON"
+          "k": "PIPELINE",
+          "v": "GH ACTIONS CI"
         }
       ],
-      "summary": "Full-stack career platform separating a Next.js App Router client from a stateless Spring Boot REST API and PostgreSQL.",
+      "summary": "Full-stack career platform coupling 5 Spring Boot controllers + 5 Next.js API routes across 5 JPA PostgreSQL entities with schema-safe Gemini analysis.",
       "bullets": [
-        "Built role-gated JWT APIs and Spring Data JPA repositories for tracking jobs, resumes, and notes.",
-        "Integrated schema-validated Gemini pipelines so malformed model output never breaks resume or mock-interview UIs."
+        "Tracks jobs, resumes, and ATS analysis across 10 JWT-secured REST/API endpoints with Spring Data JPA & PostgreSQL.",
+        "Decision: Enforced strict JSON output schemas for Gemini resume/interview flows and CORS allowlists in CI so LLM edge cases never break UI."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Decoupled Next.js UI from Spring Boot via stateless JWT auth and strict CORS allowlists; enforced structured Gemini JSON schemas so malformed LLM outputs never break resume or interview views.",
@@ -412,22 +412,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>Typing Mastery &amp; Arcade Platform</strong> &middot; Next.js + Prisma",
       "telemetry": [
         {
-          "k": "CONTENT",
-          "v": "25+ MODULES · 1,500+"
+          "k": "SCALE",
+          "v": "16 APIS · 1,500+ TEXTS"
         },
         {
-          "k": "INPUT LOOP",
-          "v": "0MS CLIENT DIFF"
+          "k": "LATENCY",
+          "v": "0MS KEY DIFF"
         },
         {
-          "k": "QUALITY",
-          "v": "GH ACTIONS CI"
+          "k": "CI",
+          "v": "PR VALIDATION"
         }
       ],
-      "summary": "High-responsiveness typing platform with 25+ skill modules, 10 arcade modes, and 1,500+ curated texts persisted in PostgreSQL.",
+      "summary": "Typing platform spanning 25+ modules, 10 arcade games, 1,500+ practice texts, and 16 Next.js API routes backed by Prisma & PostgreSQL.",
       "bullets": [
-        "Kept keystroke diffing in client memory for lag-free typing, batching WPM & accuracy telemetry to Prisma on completion.",
-        "Enforced typecheck and production build checks per PR via automated GitHub Actions workflows."
+        "Batched Prisma/PostgreSQL telemetry writes at session completion to cut DB round-trips and keep keystroke diffing lag-free.",
+        "Decision: Kept live keystroke comparison in client memory instead of streaming writes per keystroke, guarded by automated GitHub Actions PR CI."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Kept per-keystroke diffing purely in client memory for zero input lag, batching Prisma/PostgreSQL telemetry writes on session end—guarded by GitHub Actions typecheck and build gates.",
@@ -473,22 +473,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>Interactive Code &amp; Memory Visualizer</strong> &middot; Next.js + Gemini",
       "telemetry": [
         {
+          "k": "APIS / TESTS",
+          "v": "11 ROUTES · 2 SUITES"
+        },
+        {
           "k": "REPLAY",
-          "v": "O(1) SCRUBBER"
+          "v": "O(1) SNAPSHOTS"
         },
         {
-          "k": "STATE",
-          "v": "STACK + HEAP"
-        },
-        {
-          "k": "SAFETY",
-          "v": "LOOP-BUDGET GUARD"
+          "k": "GUARD",
+          "v": "LOOP STEP CAP"
         }
       ],
-      "summary": "Interactive code execution visualizer capturing immutable stack and heap snapshots onto a scrubbable timeline.",
+      "summary": "Interactive code execution visualizer across 11 TS/Java/C++ execution & trace routes with 2 Python test suites and immutable O(1) scrubbing.",
       "bullets": [
-        "Implemented bounded step-budget execution so infinite-loop inputs fail safely without freezing the UI thread.",
-        "Paired frame-by-frame DSA/DB traces with Gemini step explanations for clear recursion debugging."
+        "Captures immutable call-stack and heap frames across JS/Java/C++ traces paired with Gemini step-by-step explanations.",
+        "Decision: Enforced explicit loop step-budget caps and pre-captured snapshots so timeline scrubbing stays O(1) and never hangs the browser thread."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Pre-captures immutable frame snapshots with explicit step-budget / infinite-loop guards so forward and backward timeline scrubbing runs in O(1) without freezing the browser UI thread.",
@@ -534,22 +534,22 @@ export const DATA: Record<string, Item[]> = {
       "subtitle": "<strong>Deployed Coding &amp; DSA Playground</strong> &middot; Next.js + Clerk",
       "telemetry": [
         {
-          "k": "DEPLOY",
-          "v": "LIVE ON VERCEL"
+          "k": "DEPLOY / CI",
+          "v": "LIVE · 2 WORKFLOWS"
         },
         {
-          "k": "AUTH",
-          "v": "CLERK EDGE"
+          "k": "TESTS",
+          "v": "10 VITEST SUITES"
         },
         {
-          "k": "SYNC",
-          "v": "IDEMPOTENT PRISMA"
+          "k": "APIS",
+          "v": "10 ROUTES · CLERK"
         }
       ],
-      "summary": "Deployed developer learning workspace uniting structured DSA tracks, a browser sandbox, and AI coding hints.",
+      "summary": "Live Vercel playground (codeorbit-xi.vercel.app) with 10 Next.js API routes, 10 Vitest test suites, Clerk auth, Prisma sync, and 2 CI workflows.",
       "bullets": [
-        "Isolated auth at edge middleware via Clerk and prevented duplicate progress writes with idempotent Prisma upserts.",
-        "Shipped live at codeorbit-xi.vercel.app with schema and build verification in CI."
+        "Verified route handlers and playground execution logic across 10 Vitest unit/route test suites and automated CI/release checks.",
+        "Decision: Used Clerk edge middleware + idempotent Prisma upserts so rapid challenge submissions never cause race duplicates."
       ],
       "traceLabel": "Engineering Trade-Offs",
       "traceText": "Isolated auth at the edge via Clerk middleware and used idempotent Prisma upsert writes for progress sync so rapid track completions never create duplicate state or race conditions.",
@@ -642,75 +642,16 @@ export const DATA: Record<string, Item[]> = {
       ]
     },
     {
-      "id": "ai-workflow",
-      "index": "02",
-      "railTitle": "AI Workflow Platform",
-      "railSub": "n8n + OpenAI + Slack",
-      "shortLabel": "N8N FLOW",
-      "status": "AUTOMATION",
-      "period": "PIPELINES",
-      "domain": "WORKFLOWS",
-      "accent": "#38BDF8",
-      "accentSoft": "rgba(56, 189, 248, 0.16)",
-      "title": "AI Workflow Automation",
-      "subtitle": "<strong>Content &amp; Task Orchestrator</strong> &middot; n8n + OpenAI",
-      "telemetry": [
-        {
-          "k": "ENGINE",
-          "v": "N8N"
-        },
-        {
-          "k": "AI",
-          "v": "OPENAI API"
-        },
-        {
-          "k": "SYNC",
-          "v": "NOTION · SLACK"
-        }
-      ],
-      "summary": "n8n workflow generating OpenAI content and dispatching tasks straight to Notion and Slack.",
-      "bullets": [
-        "Automates repetitive content drafting and team updates via webhook triggers."
-      ],
-      "traceLabel": "Engineering Trade-Offs",
-      "traceText": "Enforced deterministic JSON parsing and payload validation between OpenAI responses and Notion/Slack webhook nodes to prevent partial failed dispatches.",
-      "stack": [
-        "n8n",
-        "OpenAI API",
-        "Notion",
-        "Slack"
-      ],
-      "previewCaption": "Webhook Trigger -> Strict JSON OpenAI -> Notion & Slack Sync",
-      "archFlow": [
-        {
-          "title": "Trigger",
-          "sub": "Webhook / Cron"
-        },
-        {
-          "title": "n8n Flow",
-          "sub": "Validated Nodes"
-        },
-        {
-          "title": "OpenAI API",
-          "sub": "Strict JSON"
-        },
-        {
-          "title": "Dispatch",
-          "sub": "Notion + Slack"
-        }
-      ]
-    },
-    {
       "id": "nocode-dashboard",
-      "index": "03",
+      "index": "02",
       "railTitle": "AI Dashboard Builder",
       "railSub": "Natural Language to SQL",
       "shortLabel": "NL-TO-SQL",
       "status": "DATA AI",
       "period": "ANALYTICS",
       "domain": "LANGCHAIN",
-      "accent": "#F59E0B",
-      "accentSoft": "rgba(245, 158, 11, 0.16)",
+      "accent": "#38BDF8",
+      "accentSoft": "rgba(56, 189, 248, 0.16)",
       "title": "No-Code AI Dashboard Builder",
       "subtitle": "<strong>Plain-English to SQL Charts</strong> &middot; LangChain + Chart.js",
       "telemetry": [
@@ -756,6 +697,65 @@ export const DATA: Record<string, Item[]> = {
         {
           "title": "Chart.js",
           "sub": "Dynamic Charts"
+        }
+      ]
+    },
+    {
+      "id": "ai-workflow",
+      "index": "03",
+      "railTitle": "AI Workflow Platform",
+      "railSub": "n8n + OpenAI + Slack",
+      "shortLabel": "N8N FLOW",
+      "status": "AUTOMATION",
+      "period": "PIPELINES",
+      "domain": "WORKFLOWS",
+      "accent": "#F59E0B",
+      "accentSoft": "rgba(245, 158, 11, 0.16)",
+      "title": "AI Workflow Automation",
+      "subtitle": "<strong>Content &amp; Task Orchestrator</strong> &middot; n8n + OpenAI",
+      "telemetry": [
+        {
+          "k": "ENGINE",
+          "v": "N8N"
+        },
+        {
+          "k": "AI",
+          "v": "OPENAI API"
+        },
+        {
+          "k": "SYNC",
+          "v": "NOTION · SLACK"
+        }
+      ],
+      "summary": "n8n workflow generating OpenAI content and dispatching tasks straight to Notion and Slack.",
+      "bullets": [
+        "Automates repetitive content drafting and team updates via webhook triggers."
+      ],
+      "traceLabel": "Earlier Work & Trade-Offs",
+      "traceText": "Enforced strict JSON schema checks between OpenAI and Notion/Slack webhooks. Earlier Java foundations (collapsed): Payroll Management (Java/JDBC/MySQL) · SMTP Email Web App (JSP/Servlets).",
+      "stack": [
+        "n8n",
+        "OpenAI API",
+        "Notion",
+        "Slack"
+      ],
+      "previewCaption": "Webhook Trigger -> Strict JSON OpenAI -> Notion & Slack Sync",
+      "archFlow": [
+        {
+          "title": "Trigger",
+          "sub": "Webhook / Cron"
+        },
+        {
+          "title": "n8n Flow",
+          "sub": "Validated Nodes"
+        },
+        {
+          "title": "OpenAI API",
+          "sub": "Strict JSON"
+        },
+        {
+          "title": "Dispatch",
+          "sub": "Notion + Slack"
         }
       ]
     }
@@ -1059,6 +1059,18 @@ export const DATA: Record<string, Item[]> = {
       ],
       "summary": "Real-time tracked pull requests fixing TypeScript typings, UI primitives, state sync, and schema codegen in widely used OSS libraries.",
       "isOpenSourceLedger": true,
+      "credActions": [
+        {
+          "label": "Merged PR: mui/mui-x#24498 ↗",
+          "href": "https://github.com/mui/mui-x/pull/24498",
+          "primary": true
+        },
+        {
+          "label": "All GitHub PRs (@Satya522) ↗",
+          "configKey": "githubUrl",
+          "primary": false
+        }
+      ],
       "traceLabel": "OSS Verification",
       "traceText": "Synced directly from GitHub Search API (author:Satya522) with live PR status badges—click any row to inspect the diff on GitHub.",
       "stack": [

@@ -534,7 +534,7 @@ export default function Portfolio() {
           <div className="header-left">
             <div className="identity-bar">
               <div className="identity-avatar" aria-hidden="true"><span className="identity-monogram">SK</span></div>
-              <div className="identity-text"><span className="identity-name">Satyendra Kumar</span><span className="identity-role">Java Full-Stack &amp; AI</span></div>
+              <div className="identity-text"><span className="identity-name">Satyendra Kumar</span><span className="identity-role">Java Full-Stack Developer</span></div>
               <button className="availability-pill" data-open={mode === 'contact'} type="button" onClick={() => go('contact')}><span className="live-green-dot" aria-hidden="true" /><span>Available · SDE</span></button>
             </div>
             <h1 className="editorial-headline" key={mode} dangerouslySetInnerHTML={raw(HEADLINES[mode])} />
@@ -790,7 +790,7 @@ export default function Portfolio() {
 function Body({ item, openSourcePRs, contactApiReady, go, openBrief, openDossier }: { item: Item; openSourcePRs: OpenSourcePR[]; contactApiReady: boolean; go: (m: Mode) => void; openBrief: () => void; openDossier: () => void }) {
   const [form, setForm] = useState({ name: '', email: '', msg: '' });
   const [sending, setSending] = useState(false);
-  const credActions = (item.credActions as { label: string; configKey?: string; action?: string; primary?: boolean }[] | undefined) ?? [];
+  const credActions = (item.credActions as { label: string; configKey?: string; href?: string; action?: string; primary?: boolean }[] | undefined) ?? [];
   const draftSubject = `${item.subjectPrefix ?? '[Portfolio Inquiry]'} ${form.name || 'Hiring Team'}`.trim();
   const draftBody = `${form.msg || 'Hi Satyendra,'}\n\nFrom: ${form.name || 'Visitor'}${form.email ? ` <${form.email}>` : ''}\nTo: ${CONFIG.email}`;
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.email)}&su=${encodeURIComponent(draftSubject)}&body=${encodeURIComponent(draftBody)}`;
@@ -800,12 +800,12 @@ function Body({ item, openSourcePRs, contactApiReady, go, openBrief, openDossier
       {item.telemetry && <div className="telemetry-strip">{item.telemetry.map((t) => <div className="telemetry-item" key={t.k}><span className="telemetry-k">{t.k}</span><span className="telemetry-v"><CountUp value={t.v} /></span></div>)}</div>}
       {item.summary && <p className="spot-summary">{item.summary}</p>}
       {item.bullets && <ul className="spot-bullets">{item.bullets.map((b) => <li key={b}><span className="bullet-dot" /><span>{b}</span></li>)}</ul>}
-      {item.quickJumps && <div className="quick-jump-strip">{item.quickJumps.map((q) => <button key={q.label} type="button" className={'quick-jump-btn' + (q.accent ? ' is-accent' : '')} onClick={() => (q.action === 'sheet' ? openBrief() : go(q.mode as Mode))}>{q.label}</button>)}</div>}
+      {item.quickJumps && <div className="quick-jump-strip">{item.quickJumps.map((q) => q.href ? <a key={q.label} className={'quick-jump-btn' + (q.accent ? ' is-accent' : '')} href={q.href} target="_blank" rel="noopener noreferrer">{q.label}</a> : <button key={q.label} type="button" className={'quick-jump-btn' + (q.accent ? ' is-accent' : '')} onClick={() => (q.action === 'sheet' ? openBrief() : go(q.mode as Mode))}>{q.label}</button>)}</div>}
       {credActions.length > 0 && (
         <div className="quick-jump-strip">
           {credActions.map((a) => {
             if (a.action === 'dossier') return <button key={a.label} type="button" className={'quick-jump-btn' + (a.primary ? ' is-accent' : '')} onClick={openDossier}>{a.label}</button>;
-            const href = a.configKey ? String((CONFIG as Record<string, unknown>)[a.configKey] ?? '') : '';
+            const href = a.href || (a.configKey ? String((CONFIG as Record<string, unknown>)[a.configKey] ?? '') : '');
             if (!href || isStub(href)) return null;
             return <a key={a.label} className={'quick-jump-btn' + (a.primary ? ' is-accent' : '')} href={href} target="_blank" rel="noopener noreferrer">{a.label}</a>;
           })}
@@ -909,7 +909,7 @@ function Dossier({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bool
       <Dialog.Portal>
         <Dialog.Overlay className="modal-backdrop is-open">
           <Dialog.Content className="modal-card" aria-describedby={undefined} onOpenAutoFocus={(e) => e.preventDefault()}>
-            <div className="modal-header"><div><div className="modal-kicker">RECRUITER DOSSIER</div><Dialog.Title className="modal-name">Satyendra Kumar</Dialog.Title><div className="modal-role">Java Full-Stack &amp; AI Engineer</div></div><Dialog.Close className="modal-close" aria-label="Close">✕</Dialog.Close></div>
+            <div className="modal-header"><div><div className="modal-kicker">RECRUITER DOSSIER</div><Dialog.Title className="modal-name">Satyendra Kumar</Dialog.Title><div className="modal-role">Java Full-Stack Developer</div></div><Dialog.Close className="modal-close" aria-label="Close">✕</Dialog.Close></div>
             <div className="modal-body">
               <div className="stack-ledger">{rows.map(([k, v]) => <div className="ledger-row" key={k}><span className="ledger-k">{k}</span><span className="ledger-v">{v}</span></div>)}</div>
               <div className="brief-export" style={{ marginTop: 18 }}>
