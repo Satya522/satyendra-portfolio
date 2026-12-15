@@ -2376,7 +2376,7 @@
     /* ---- Living aurora mesh backdrop + smooth accent crossfade ---- */
     @property --accent { syntax: '<color>'; inherits: true; initial-value: #10B981; }
     @property --accent-soft { syntax: '<color>'; inherits: true; initial-value: rgba(16, 185, 129, 0.16); }
-    :root { transition: --accent .8s ease, --accent-soft .8s ease; }
+    html.theme-swap { transition: --accent .65s ease, --accent-soft .65s ease; }
 
     .arch-grid, .grid-lens { display: none !important; }
 

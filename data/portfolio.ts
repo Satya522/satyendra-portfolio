@@ -352,7 +352,7 @@ export const DATA: Record<string, Item[]> = {
       "telemetry": [
         {
           "k": "ENDPOINTS",
-          "v": "10 ROUTES / 5 JPA"
+          "v": "30 API ROUTES"
         },
         {
           "k": "AUTH",
@@ -363,9 +363,9 @@ export const DATA: Record<string, Item[]> = {
           "v": "GH ACTIONS CI"
         }
       ],
-      "summary": "Full-stack career platform coupling 5 Spring Boot controllers + 5 Next.js API routes across 5 JPA PostgreSQL entities with schema-safe Gemini analysis.",
+      "summary": "Full-stack career platform coupling 25 Spring Boot REST endpoints (5 controllers) + 5 Next.js API routes across 5 JPA PostgreSQL entities with schema-safe Gemini analysis.",
       "bullets": [
-        "Tracks jobs, resumes, and ATS analysis across 10 JWT-secured REST/API endpoints with Spring Data JPA & PostgreSQL.",
+        "Tracks jobs, resumes, and ATS analysis across 30 JWT-secured REST & Next.js endpoints backed by Spring Data JPA & PostgreSQL.",
         "Decision: Enforced strict JSON output schemas for Gemini resume/interview flows and CORS allowlists in CI so LLM edge cases never break UI."
       ],
       "traceLabel": "Engineering Trade-Offs",

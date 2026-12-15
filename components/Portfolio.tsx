@@ -1,6 +1,5 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Command } from 'cmdk';
 import { Toaster, toast } from 'sonner';
@@ -155,6 +154,10 @@ function SeasonalFX({ season, intensity }: { season: ActiveSeason; intensity: nu
     if (!ctx) return;
 
     let raf = 0;
+    let timer = 0;
+    let last = 0;
+    let dead = false;
+    let started = false;
     let w = (canvas.width = innerWidth);
     let h = (canvas.height = innerHeight);
     const onResize = () => {
@@ -164,8 +167,9 @@ function SeasonalFX({ season, intensity }: { season: ActiveSeason; intensity: nu
     addEventListener('resize', onResize, { passive: true });
 
     const scale = intensity / 100;
-    const baseCount = season === 'monsoon' ? 48 : season === 'winter' ? 24 : 18;
-    const count = Math.max(4, Math.round(baseCount * scale));
+    const baseCount = season === 'monsoon' ? 44 : season === 'winter' ? 20 : 16;
+    const mobileFactor = w < 768 ? 0.45 : 1;
+    const count = Math.max(4, Math.round(baseCount * scale * mobileFactor));
     const items = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -189,21 +193,19 @@ function SeasonalFX({ season, intensity }: { season: ActiveSeason; intensity: nu
       alt: idx % 3 === 0,
     }));
 
-    const rays = season === 'summer' ? Array.from({ length: Math.max(2, Math.round(5 * scale)) }, (_, idx) => ({
+    const rays = season === 'summer' ? Array.from({ length: Math.max(2, Math.round(4 * scale)) }, (_, idx) => ({
       x: (idx + 0.4) * (w / 4.2),
       width: 65 + (idx % 3) * 45,
       phase: idx * 1.3,
     })) : [];
 
-    const fogBands = season === 'winter' ? Array.from({ length: Math.max(2, Math.round(4 * scale)) }, (_, idx) => ({
-      x: (idx / 4) * w,
-      y: h * (0.18 + (idx % 3) * 0.28),
-      rx: 240 + (idx % 2) * 140,
-      vx: (idx % 2 === 0 ? 1 : -1) * 0.22,
-      phase: idx * 1.7,
-    })) : [];
-
     const tick = (t: number) => {
+      if (dead) return;
+      if (document.hidden || t - last < 34) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      last = t;
       ctx.clearRect(0, 0, w, h);
 
       if (season === 'summer') {
@@ -220,23 +222,6 @@ function SeasonalFX({ season, intensity }: { season: ActiveSeason; intensity: nu
           ctx.fillStyle = g;
           ctx.fillRect(-ray.width / 2, 0, ray.width, h * 0.92);
           ctx.restore();
-        }
-      }
-
-      if (season === 'winter') {
-        for (const fog of fogBands) {
-          fog.x += fog.vx;
-          if (fog.x > w + fog.rx) fog.x = -fog.rx;
-          if (fog.x < -fog.rx) fog.x = w + fog.rx;
-          const pulse = (0.045 + 0.025 * Math.sin(t * 0.0007 + fog.phase)) * scale;
-          const g = ctx.createRadialGradient(fog.x, fog.y, 0, fog.x, fog.y, fog.rx);
-          g.addColorStop(0, `rgba(186, 230, 253, ${pulse})`);
-          g.addColorStop(0.55, `rgba(56, 189, 248, ${pulse * 0.45})`);
-          g.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.ellipse(fog.x, fog.y, fog.rx, fog.rx * 0.42, 0, 0, Math.PI * 2);
-          ctx.fill();
         }
       }
 
@@ -260,8 +245,26 @@ function SeasonalFX({ season, intensity }: { season: ActiveSeason; intensity: nu
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); removeEventListener('resize', onResize); };
+    /* Start ambient particle loop cleanly after initial load quiet window or on first interaction */
+    const startLoop = () => {
+      if (dead || started) return;
+      started = true;
+      window.clearTimeout(timer);
+      removeEventListener('pointerdown', startLoop);
+      removeEventListener('keydown', startLoop);
+      raf = requestAnimationFrame(tick);
+    };
+    addEventListener('pointerdown', startLoop, { passive: true, once: true });
+    addEventListener('keydown', startLoop, { passive: true, once: true });
+    timer = window.setTimeout(startLoop, 6000);
+    return () => {
+      dead = true;
+      window.clearTimeout(timer);
+      removeEventListener('pointerdown', startLoop);
+      removeEventListener('keydown', startLoop);
+      cancelAnimationFrame(raf);
+      removeEventListener('resize', onResize);
+    };
   }, [season, intensity]);
 
   if (season === 'classic' || intensity <= 0) return null;
@@ -314,7 +317,13 @@ function SeasonReveal({ state }: { state: RevealState | null }) {
 
 function CountUp({ value }: { value: string }) {
   const [display, setDisplay] = useState(value);
+  const firstMount = useRef(true);
   useEffect(() => {
+    if (firstMount.current) {
+      firstMount.current = false;
+      setDisplay(value);
+      return;
+    }
     const m = value.match(/^(\d[\d,]*(?:\.\d+)?)(.*)$/);
     if (!m) { setDisplay(value); return; }
     const rawNum = m[1].replace(/,/g, '');
@@ -528,14 +537,14 @@ export default function Portfolio() {
       <SeasonalFX season={activeSeason} intensity={fxIntensity} />
       <SeasonReveal state={reveal} />
       <div className="ambient-layer" aria-hidden="true"><div className="aura-orb aura-top" /><div className="aura-orb aura-bottom" /><div className="film-grain" /></div>
-      <div className="top-progress" aria-hidden="true"><motion.div className="top-progress-fill" style={{ background: themeAccent }} animate={{ scaleX: (i + 1) / list.length }} transition={{ duration: 0.55, ease: EASE }} /></div>
+      <div className="top-progress" aria-hidden="true"><div className="top-progress-fill" style={{ background: themeAccent, transform: `scaleX(${(i + 1) / list.length})`, transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' }} /></div>
       <div className="stage-container">
         <header className="stage-header">
           <div className="header-left">
             <div className="identity-bar">
               <div className="identity-avatar" aria-hidden="true"><span className="identity-monogram">SK</span></div>
               <div className="identity-text"><span className="identity-name">Satyendra Kumar</span><span className="identity-role">Java Full-Stack Developer</span></div>
-              <button className="availability-pill" data-open={mode === 'contact'} type="button" onClick={() => go('contact')}><span className="live-green-dot" aria-hidden="true" /><span>Available · SDE</span></button>
+              <button className="availability-pill" data-open={mode === 'contact'} type="button" onClick={() => go('contact')}><span className="live-green-dot" aria-hidden="true" /><span>Open to SDE-1</span></button>
             </div>
             <h1 className="editorial-headline" key={mode} dangerouslySetInnerHTML={raw(HEADLINES[mode])} />
           </div>
@@ -605,7 +614,7 @@ export default function Portfolio() {
           {MODES.map((m, n) => (
             <button key={m} className={'nav-tab' + (m === mode ? ' is-active' : '')} style={{ position: 'relative' }} type="button" role="tab" aria-selected={m === mode} onClick={() => go(m)}>
               <span className="nav-tab-num">0{n + 1}</span><span>{NAV[n]}</span>
-              {m === mode && <motion.div layoutId="laser" className="nav-laser" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: 'auto', transform: 'none' }} transition={{ duration: 0.5, ease: EASE }} />}
+              {m === mode && <div className="nav-laser" style={{ position: 'absolute', left: 0, right: 0, bottom: -1, width: 'auto', transform: 'none' }} />}
             </button>
           ))}
         </nav>
@@ -620,11 +629,11 @@ export default function Portfolio() {
               <button className={'subtoggle-btn' + (tab === 'github' ? ' is-active' : '')} type="button" onClick={() => { setTab('github'); setIdx(0); }}>LIVE GITHUB ({String(gh.repos.length).padStart(2, '0')})</button>
             </div>
             <div className="mobile-rail">
-              {list.map((r, n) => (<button key={r.id} type="button" className={'mobile-pill' + (n === i ? ' is-active' : '')} onClick={() => setIdx(n)}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: n === i ? themeAccent : '#71717a' }}>{r.index}</span><span>{r.railTitle}</span></button>))}
+              {list.map((r, n) => (<button key={r.id} type="button" className={'mobile-pill' + (n === i ? ' is-active' : '')} onClick={() => setIdx(n)}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: n === i ? themeAccent : '#9a9aa6' }}>{r.index}</span><span>{r.railTitle}</span></button>))}
             </div>
             <div className="desktop-rail-wrap">
               <div className="rail-track-line" aria-hidden="true" />
-              <motion.div className="rail-indicator" aria-hidden="true" style={{ height: 100 / list.length + '%' }} animate={{ y: i * 100 + '%' }} transition={{ duration: 0.5, ease: EASE }} />
+              <div className="rail-indicator" aria-hidden="true" style={{ height: 100 / list.length + '%', transform: `translateY(${i * 100}%)`, transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)' }} />
               <ul className="desktop-rail-list">
                 {list.map((r, n) => (
                   <li key={r.id}><button type="button" className={'rail-item-btn' + (n === i ? ' is-active' : '')} aria-current={n === i} onClick={() => { setIdx(n); setTrace(false); }}>
@@ -637,8 +646,7 @@ export default function Portfolio() {
           </nav>
 
           <article id="main-spotlight" className="spotlight-col" tabIndex={-1} onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--sx', e.clientX - r.left + 'px'); e.currentTarget.style.setProperty('--sy', e.clientY - r.top + 'px'); }} onTouchStart={(e) => { touchX = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 60) step(d < 0 ? 1 : -1); }}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={mode + tab + item.id} className="spotlight-body" initial={{ opacity: 0, filter: 'blur(4px)', y: 8 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.28, ease: EASE }}>
+              <div key={mode + tab + item.id} className="spotlight-body">
                 <div className="spotlight-top">
                   <div>
                     <div className="spot-kicker">
@@ -657,8 +665,7 @@ export default function Portfolio() {
                     <div className={'trace-panel' + (trace ? ' is-open' : '')}><div className="trace-inner"><p className="trace-text">{item.traceText}</p></div></div>
                   </div>
                 )}
-              </motion.div>
-            </AnimatePresence>
+              </div>
             <div className="spotlight-footer">
               <div className="stack-row">{(item.stack ?? []).map((t, n, a) => (<span key={t}><span>{t}</span>{n < a.length - 1 && <span className="stack-slash"> / </span>}</span>))}</div>
               <div className="spotlight-actions">
@@ -887,11 +894,11 @@ function ArchModal({ item, open, onOpenChange }: { item: Item; open: boolean; on
               {flow.length > 0 && (
                 <div className="arch2-track" style={{ ['--n' as string]: flow.length }}>
                   <div className="arch2-line" />
-                  <motion.span className="arch2-pulse" animate={{ left: ['4%', '96%'] }} transition={{ duration: 3.4, repeat: Infinity, ease: 'linear' }} />
+                  <span className="arch2-pulse" />
                   {flow.map((f, n) => (<div className="arch2-node" key={f.title}><b>0{n + 1}</b><strong>{f.title}</strong><span>{f.sub}</span></div>))}
                 </div>
               )}
-              <div className="arch2-shot">{shot ? <img src={shot} alt={item.title + ' screenshot'} /> : <span>Screenshot slot · set previewImage in data/portfolio.ts</span>}</div>
+              <div className="arch2-shot">{shot ? <img src={shot} alt={item.title + ' screenshot'} loading="lazy" decoding="async" /> : <span>Screenshot slot · set previewImage in data/portfolio.ts</span>}</div>
               {item.summary && <p className="spot-summary">{item.summary}</p>}
             </div>
           </Dialog.Content>

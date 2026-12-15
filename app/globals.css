@@ -772,3 +772,39 @@ html[data-season='monsoon'] .spotlight-col {
   .brief-cell span { font-size: 10.5px !important; }
   .proof-badge { border: 1px solid #888 !important; }
 }
+
+/* Mobile ergonomics (>=44px touch targets, >=16px readable copy, lighter mobile GPU paint) */
+.arch2-pulse { animation: archPulse 3.4s linear infinite; }
+@keyframes archPulse { from { left: 4%; } to { left: 96%; } }
+
+@media (max-width: 760px) {
+  .film-grain, .ambient-layer::before, .ambient-layer::after, .aura-orb { display: none !important; animation: none !important; }
+  .aura-orb, .pulse-live, .live-green-dot, .live-green-dot::after, .status-dot, .status-dot::after, .rail-live-dot, .resume-pill::after, .spotlight-body {
+    animation: none !important;
+  }
+  .resume-pill::after, .live-green-dot::after, .status-dot::after { display: none !important; }
+  .spotlight-body, .spotlight-col, .section-nav, .bezel-section, .hud-pill, .resume-pill, .season-toggle-btn, .season-panel, .modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .stage-header, .section-nav, .split-stage, .bezel-section, .minimal-footer, .headline-mask, .editorial-headline em::after {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .spot-kicker { min-height: 20px; }
+  .spot-title { min-height: 38px; }
+  .spot-subtitle { min-height: 24px; }
+  .spotlight-top { min-height: 92px; }
+  .editorial-headline { min-height: 38px; }
+  .telemetry-strip { min-height: 120px; }
+  .telemetry-item { min-height: 58px; }
+  .spot-summary { font-size: 16px !important; line-height: 1.65 !important; }
+  .spot-bullets li { font-size: 15.5px !important; line-height: 1.58 !important; }
+  .nav-tab, .mobile-pill, .hud-pill, .resume-pill, .availability-pill, .quick-jump-btn, .project-action-pill, .copy-pill, .nav-circle, .subtoggle-btn, .bezel-label-btn, .ed-submit-btn {
+    min-height: 44px;
+  }
+  .nav-circle { min-width: 44px; }
+  .profile-text-link { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+}
